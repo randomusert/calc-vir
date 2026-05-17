@@ -26,6 +26,7 @@ namespace suprise.system
             Run("sc", $"create calcservice binPath= \"{servicePath}\"");
             Run("sc", "failure calcservice reset= 0 actions= restart/2000/restart/2000/restart/2000");
             Run("net", "start calcservice");
+            MessageBox(IntPtr.Zero, "Service Setup Complete", "calc.service setup completed", 0x00000040);
         }
 
         private static void Run(string file, string args)

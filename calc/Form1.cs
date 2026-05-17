@@ -1,3 +1,5 @@
+using suprise.system;
+
 namespace calc
 {
     public partial class Form1 : Form
@@ -5,6 +7,11 @@ namespace calc
         public Form1()
         {
             InitializeComponent();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            SysUtils.SendToastNotifications("Test toast notification");
         }
     }
 }

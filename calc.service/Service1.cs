@@ -27,27 +27,23 @@ namespace calc.service
                 EventLog.CreateEventSource("calc.service", "Application");
             }
 
-            EventLog.WriteEntry("started","calc.service");
+            EventLog.Source = "calc.service";
+            EventLog.WriteEntry("Service started");
+
             Directory.CreateDirectory(@"C:\calc");
 
-            System.IO.File.WriteAllText(
-                @"C:\calc\calcservice.txt",
-                "started"
-            );
-
+            File.WriteAllText(@"C:\calc\calcservice.txt", "started");
         }
 
         protected override void OnStop()
         {
-            EventLog.WriteEntry("ended", "calc.service");
-            System.IO.File.WriteAllText(
-                @"C:\calc\calcservice.txt",
-                "ended"
-            );
+            EventLog.Source = "calc.service";
+            EventLog.WriteEntry("Service stopped");
 
-            
+            File.WriteAllText(@"C:\calc\calcservice.txt", "ended");
         }
+
     }
 
-    
+
 }
